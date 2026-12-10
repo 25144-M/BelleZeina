@@ -319,3 +319,26 @@ select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; 
   .card .actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
   #btn-mine { padding: 8px 10px; font-size: 13px; }
 }
+
+/* ---------------- Icônes SVG */
+.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+.cat { display: inline-flex; align-items: center; gap: 6px; }
+.cat .ic { color: var(--c); }
+.pin .ic { width: 17px; height: 17px; color: var(--c); vertical-align: 0; }
+.pin-ok .ic { color: #16a34a; stroke-width: 3; }
+.pin-draft .ic { color: #fff; stroke-width: 3; }
+.noimg .ic { width: 42px; height: 42px; color: var(--c, var(--ink-2)); stroke-width: 1.6; }
+.noimg.sm .ic, .thumb.noimg .ic { width: 26px; height: 26px; }
+.chip .ic { color: var(--c); }
+.chip.on .ic { stroke-width: 2.4; }
+.big-check .ic { width: 34px; height: 34px; stroke-width: 3; }
+.rank .ic { width: 20px; height: 20px; color: #16a34a; stroke-width: 3; }
+.score { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; }
+.score .ic { width: 12px; height: 12px; }
+.meta .ic, .count .ic, .dupe .ic { width: 14px; height: 14px; vertical-align: -2px; }
+.btn .ic { width: 18px; height: 18px; }
+.btn.big .ic { width: 20px; height: 20px; }
+.dupes h3 { display: flex; align-items: center; gap: 6px; }
+.dupes h3 .ic { color: #c2410c; }
+.ai-note .ic, .ok-note .ic { width: 15px; height: 15px; vertical-align: -3px; }
+.hint .ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }

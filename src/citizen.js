@@ -1,5 +1,6 @@
 import './style.css';
 import { store, DEMO, resetDemo } from './store.js';
+import { icon } from './icons.js';
 import { analyzePhoto, compressImage } from './ai.js';
 import { createMap, ReportLayer, statusBadge, severityDots, L } from './mapview.js';
 import {
@@ -52,16 +53,16 @@ function popupFor(r) {
   el.className = 'popup';
   const followed = mine.follows(r.id);
   el.innerHTML = `
-    ${r.photo_url ? `<img src="${escapeHtml(r.photo_url)}" alt="" />` : `<div class="noimg">${cat.icon}</div>`}
-    <div class="row"><b>${cat.icon} ${cat.label}</b>${statusBadge(r.status)}</div>
+    ${r.photo_url ? `<img src="${escapeHtml(r.photo_url)}" alt="" />` : `<div class="noimg" style="--c:${cat.color}">${cat.icon}</div>`}
+    <div class="row"><b class="cat" style="--c:${cat.color}">${cat.icon} ${cat.label}</b>${statusBadge(r.status)}</div>
     <p>${escapeHtml(r.description)}</p>
     <div class="row muted small"><span>${severityDots(r.severity)} ${SEVERITY_LABELS[r.severity]}</span><span>${timeAgo(r.created_at)}</span></div>
-    <div class="row"><span class="count">👥 <b>${r.me_too_count}</b> personne${r.me_too_count > 1 ? 's' : ''} concernée${r.me_too_count > 1 ? 's' : ''}</span></div>
+    <div class="row"><span class="count">${icon('users')} <b>${r.me_too_count}</b> personne${r.me_too_count > 1 ? 's' : ''} concernée${r.me_too_count > 1 ? 's' : ''}</span></div>
     ${r.status === 'resolu'
-      ? '<div class="ok-note">✓ Problème résolu par la municipalité</div>'
+      ? '<div class="ok-note">' + icon('check') + ' Problème résolu par la municipalité</div>'
       : followed
-        ? '<button class="btn block" disabled>✓ Vous suivez ce signalement</button>'
-        : '<button class="btn primary block" data-metoo>🙋 Moi aussi</button>'}
+        ? '<button class="btn block" disabled>' + icon('check') + ' Vous suivez ce signalement</button>'
+        : '<button class="btn primary block" data-metoo>' + icon('userPlus') + ' Moi aussi</button>'}
   `;
   el.querySelector('[data-metoo]')?.addEventListener('click', () => doMeToo(r.id));
   return el;
@@ -87,7 +88,7 @@ function startDraft(lat, lng) {
   draft = { lat, lng };
   if (draftMarker) draftMarker.remove();
   draftMarker = L.marker([lat, lng], {
-    icon: L.divIcon({ className: '', html: '<div class="pin pin-draft"><span>＋</span></div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
+    icon: L.divIcon({ className: '', html: '<div class="pin pin-draft">' + icon('plus') + '</div>', iconSize: [34, 34], iconAnchor: [17, 17] }),
     interactive: false,
   }).addTo(map);
   $('#hint').hidden = true;
@@ -99,7 +100,7 @@ function stepPhoto() {
   openSheet(`
     <h2>Signaler un problème ici</h2>
     <p class="muted">Une photo suffit : l’IA identifie le type de problème, sa gravité et rédige la description.</p>
-    <button class="btn primary big block" id="take-photo">📷 Prendre une photo</button>
+    <button class="btn primary big block" id="take-photo">${icon('camera')} Prendre une photo</button>
     ${nearby.length ? `
       <div class="dupes">
         <h3>Déjà signalé à proximité ?</h3>
@@ -115,12 +116,12 @@ function dupeCard(r) {
   const followed = mine.follows(r.id);
   return `
     <div class="dupe">
-      ${r.photo_url ? `<img src="${escapeHtml(r.photo_url)}" alt="" />` : `<div class="noimg sm">${cat.icon}</div>`}
+      ${r.photo_url ? `<img src="${escapeHtml(r.photo_url)}" alt="" />` : `<div class="noimg sm" style="--c:${cat.color}">${cat.icon}</div>`}
       <div class="grow">
-        <b>${cat.label}</b> · <span class="muted small">à ${r.distance} m · 👥 ${r.me_too_count}</span>
+        <b>${cat.label}</b> · <span class="muted small">à ${r.distance} m · ${icon('users')} ${r.me_too_count}</span>
         <div class="small clamp">${escapeHtml(r.description)}</div>
       </div>
-      ${followed ? '<span class="muted small">Suivi ✓</span>' : `<button class="btn primary sm" data-metoo="${r.id}">Moi aussi</button>`}
+      ${followed ? `<span class="muted small">Suivi ${icon('check')}</span>` : `<button class="btn primary sm" data-metoo="${r.id}">${icon('userPlus')} Moi aussi</button>`}
     </div>`;
 }
 
@@ -162,7 +163,7 @@ function stepReview() {
   const ai = draft.ai;
   openSheet(`
     <div class="preview sm"><img src="${draft.previewUrl}" alt="" /></div>
-    ${ai ? `<div class="ai-note">✨ ${ai.simulated ? 'Analyse simulée (mode démo)' : 'Rempli automatiquement par l’IA'} — vous pouvez corriger.</div>` : ''}
+    ${ai ? `<div class="ai-note">${icon('sparkles')} ${ai.simulated ? 'Analyse simulée (mode démo)' : 'Rempli automatiquement par l’IA'} — vous pouvez corriger.</div>` : ''}
     ${ai && ai.is_urban_issue === false ? '<div class="warn-note">L’IA ne détecte pas de problème urbain sur cette photo. Vérifiez avant d’envoyer.</div>' : ''}
 
     <label class="lbl">Type de problème</label>
@@ -208,7 +209,7 @@ function stepReview() {
 function dupeZone(dupes) {
   if (!dupes.length) return '';
   return `<div class="dupes highlight">
-    <h3>⚠️ Ce problème semble déjà signalé</h3>
+    <h3>${icon('alert')} Ce problème semble déjà signalé</h3>
     <p class="small muted">Cliquez « Moi aussi » pour renforcer le signalement existant au lieu d’en créer un doublon.</p>
     ${dupes.slice(0, 2).map(dupeCard).join('')}
   </div>`;
@@ -231,7 +232,7 @@ async function submit() {
     upsertLocal(r);
     openSheet(`
       <div class="done">
-        <div class="big-check">✓</div>
+        <div class="big-check">${icon('check')}</div>
         <h2>Merci, c’est envoyé !</h2>
         <p class="muted">La municipalité voit votre signalement. Suivez son état dans « Mes signalements » : Nouveau → En cours → Résolu.</p>
         <button class="btn primary block" id="see-mine">Voir mes signalements</button>
@@ -283,10 +284,10 @@ function renderMine() {
     const idx = steps.indexOf(r.status);
     return `
       <article class="mine-item" data-id="${r.id}">
-        <div class="row"><b>${cat.icon} ${cat.label}</b><span class="muted small">${mine.reported().includes(r.id) ? 'Mon signalement' : 'Moi aussi'} · ${timeAgo(r.created_at)}</span></div>
+        <div class="row"><b class="cat" style="--c:${cat.color}">${cat.icon} ${cat.label}</b><span class="muted small">${mine.reported().includes(r.id) ? 'Mon signalement' : 'Moi aussi'} · ${timeAgo(r.created_at)}</span></div>
         <div class="small clamp">${escapeHtml(r.description)}</div>
         <ol class="timeline">${steps.map((s, i) => `<li class="${i <= idx ? 'on' : ''} ${i === idx ? 'cur' : ''}">${STATUSES[s].short}</li>`).join('')}</ol>
-        <div class="small muted">👥 ${r.me_too_count} personne${r.me_too_count > 1 ? 's' : ''} concernée${r.me_too_count > 1 ? 's' : ''}</div>
+        <div class="small muted">${icon('users')} ${r.me_too_count} personne${r.me_too_count > 1 ? 's' : ''} concernée${r.me_too_count > 1 ? 's' : ''}</div>
       </article>`;
   }).join('') : '<p class="empty">Aucun signalement pour l’instant. Touchez la carte pour en créer un.</p>';
   document.querySelectorAll('.mine-item').forEach((el) =>
@@ -308,7 +309,7 @@ store.subscribe(async (evt) => {
   const prev = reports.find((x) => x.id === r.id);
   upsertLocal(r);
   if (prev && prev.status !== r.status && mine.follows(r.id)) {
-    toast(`🔔 Votre signalement « ${CATEGORIES[r.category]?.label} » est maintenant : ${STATUSES[r.status].label}`, r.status === 'resolu' ? 'ok' : 'info');
+    toast(`Votre signalement « ${CATEGORIES[r.category]?.label} » est maintenant : ${STATUSES[r.status].label}`, r.status === 'resolu' ? 'ok' : 'info');
   }
   if (evt.type === 'insert') layer.upsert(r, { pulse: true });
 });

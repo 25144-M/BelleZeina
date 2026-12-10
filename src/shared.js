@@ -1,12 +1,13 @@
 // Données et utilitaires partagés entre l'interface citoyenne et le tableau de bord.
+import { icon } from './icons.js';
 
 export const CATEGORIES = {
-  dechets:     { label: 'Déchets',      icon: '🗑️', color: '#b45309' },
-  eclairage:   { label: 'Éclairage',    icon: '💡', color: '#ca8a04' },
-  voirie:      { label: 'Voirie',       icon: '🚧', color: '#dc2626' },
-  eau:         { label: 'Eau',          icon: '💧', color: '#2563eb' },
-  electricite: { label: 'Électricité',  icon: '⚡', color: '#7c3aed' },
-  autre:       { label: 'Autre',        icon: '📍', color: '#475569' },
+  dechets:     { label: 'Déchets',      icon: icon('trash'), color: '#b45309' },
+  eclairage:   { label: 'Éclairage',    icon: icon('lightbulb'), color: '#ca8a04' },
+  voirie:      { label: 'Voirie',       icon: icon('cone'), color: '#dc2626' },
+  eau:         { label: 'Eau',          icon: icon('droplet'), color: '#2563eb' },
+  electricite: { label: 'Électricité',  icon: icon('zap'), color: '#7c3aed' },
+  autre:       { label: 'Autre',        icon: icon('pin'), color: '#475569' },
 };
 
 export const STATUSES = {

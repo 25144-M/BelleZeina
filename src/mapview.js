@@ -1,6 +1,7 @@
 // Carte Leaflet limitée à Tevragh Zeina + rendu des signalements.
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { icon } from './icons.js';
 import { CATEGORIES, STATUSES, ZONE, ZONE_CENTER, zoneRadius, escapeHtml } from './shared.js';
 
 export function createMap(el, { zoom = 14 } = {}) {
@@ -54,16 +55,16 @@ export class ReportLayer {
       className: pulse ? 'pulse' : '',
     });
 
-    const icon = L.divIcon({
+    const pinIcon = L.divIcon({
       className: '',
       html: `<div class="pin ${resolved ? 'pin-ok' : ''} st-${r.status}" style="--c:${color}">
-               <span>${resolved ? '✓' : cat.icon}</span>
+               ${resolved ? icon('check') : cat.icon}
                ${r.me_too_count > 1 ? `<i>${r.me_too_count}</i>` : ''}
              </div>`,
       iconSize: [34, 34],
       iconAnchor: [17, 17],
     });
-    const marker = L.marker([r.lat, r.lng], { icon, riseOnHover: true });
+    const marker = L.marker([r.lat, r.lng], { icon: pinIcon, riseOnHover: true });
 
     if (this.popup) {
       marker.bindPopup(() => this.popup(r), { maxWidth: 280, minWidth: 240 });

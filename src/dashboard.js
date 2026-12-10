@@ -1,5 +1,6 @@
 import './style.css';
 import { store, DEMO } from './store.js';
+import { icon } from './icons.js';
 import { createMap, ReportLayer, statusBadge, severityDots } from './mapview.js';
 import {
   CATEGORIES, STATUSES, SEVERITY_LABELS, priorityScore, byPriority, timeAgo, escapeHtml, toast,
@@ -18,7 +19,7 @@ const map = createMap($('#map'), { zoom: 13 });
 const layer = new ReportLayer(map, { onClick: (r) => select(r.id, { scroll: true }) });
 
 Object.entries(CATEGORIES).forEach(([k, c]) => {
-  $('#f-cat').insertAdjacentHTML('beforeend', `<option value="${k}">${c.icon} ${c.label}</option>`);
+  $('#f-cat').insertAdjacentHTML('beforeend', `<option value="${k}">${c.label}</option>`);
 });
 $('#f-cat').addEventListener('change', (e) => { filterCat = e.target.value; render(); });
 $('#f-status').addEventListener('click', (e) => {
@@ -58,18 +59,18 @@ function row(r, rank) {
   const level = r.status === 'resolu' ? 'done' : score >= HIGH_PRIORITY ? 'high' : score >= 5 ? 'mid' : 'low';
   return `
   <li class="card prio-${level} ${selected === r.id ? 'sel' : ''} ${fresh.has(r.id) ? 'flash' : ''}" data-id="${r.id}">
-    <div class="rank">${r.status === 'resolu' ? '✓' : rank}</div>
+    <div class="rank">${r.status === 'resolu' ? icon('check') : rank}</div>
     ${r.photo_url ? `<img class="thumb" src="${escapeHtml(r.photo_url)}" alt="" loading="lazy" />` : `<div class="thumb noimg" style="--c:${cat.color}">${cat.icon}</div>`}
     <div class="info">
       <div class="row">
-        <b>${cat.icon} ${cat.label}</b>
-        <span class="score" title="Score de priorité">⚑ ${score}</span>
+        <b class="cat" style="--c:${cat.color}">${cat.icon} ${cat.label}</b>
+        <span class="score" title="Score de priorité">${icon('flag')} ${score}</span>
       </div>
       <div class="desc clamp">${escapeHtml(r.description)}</div>
       <div class="meta">
         <span>${severityDots(r.severity)} ${SEVERITY_LABELS[r.severity]}</span>
-        <span>👥 ${r.me_too_count}</span>
-        <span>${timeAgo(r.created_at)}</span>
+        <span>${icon('users')} ${r.me_too_count}</span>
+        <span>${icon('clock')} ${timeAgo(r.created_at)}</span>
         ${r.ai_generated ? '<span class="ai-tag">IA</span>' : ''}
       </div>
     </div>
@@ -130,10 +131,10 @@ store.subscribe(async (evt) => {
   const r = evt.report;
   const prev = reports.find((x) => x.id === r.id);
   if (evt.type === 'insert') {
-    toast(`🆕 Nouveau signalement : ${CATEGORIES[r.category]?.label} (gravité ${r.severity}/5)`);
+    toast(`Nouveau signalement : ${CATEGORIES[r.category]?.label} (gravité ${r.severity}/5)`);
     markFresh(r.id);
   } else if (prev && r.me_too_count > prev.me_too_count) {
-    toast(`🙋 « Moi aussi » sur ${CATEGORIES[r.category]?.label} — ${r.me_too_count} personnes`);
+    toast(`« Moi aussi » sur ${CATEGORIES[r.category]?.label} — ${r.me_too_count} personnes`);
     markFresh(r.id);
   }
   upsert(r);
