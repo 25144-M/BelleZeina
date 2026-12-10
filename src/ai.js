@@ -35,7 +35,8 @@ function blobToBase64(blob) {
 
 export async function analyzePhoto(blob, canvas) {
   if (!DEMO) {
-    const { data, error } = await supabase.functions.invoke('analyze-report', {
+    const fn = import.meta.env.VITE_AI_FUNCTION || 'analyze-report';
+    const { data, error } = await supabase.functions.invoke(fn, {
       body: { image_base64: await blobToBase64(blob), media_type: 'image/jpeg' },
     });
     if (error) throw error;

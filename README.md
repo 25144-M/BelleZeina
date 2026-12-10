@@ -28,7 +28,17 @@ Sans configuration Supabase, l'application tourne en **mode démo** : données d
 
 ## Déployer sur Vercel
 
-Importez le dépôt dans Vercel (preset Vite détecté automatiquement), ajoutez les deux variables `VITE_SUPABASE_*` dans Settings → Environment Variables, puis déployez. Générez le QR code de l'URL pour la démo.
+[![Déployer avec Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F25144-M%2FBelleZeina&env=VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY,VITE_AI_FUNCTION&envDescription=URL%20et%20cl%C3%A9%20anon%20du%20projet%20Supabase%2C%20nom%20de%20la%20fonction%20IA&project-name=belle-zeina)
+
+Le bouton importe le dépôt (preset Vite détecté automatiquement) et demande les variables :
+
+| Variable | Valeur |
+|---|---|
+| `VITE_SUPABASE_URL` | URL du projet Supabase |
+| `VITE_SUPABASE_ANON_KEY` | clé `anon public` du projet |
+| `VITE_AI_FUNCTION` | nom de la fonction Edge (`analyze-report` par défaut) |
+
+Générez ensuite le QR code de l'URL pour la démo.
 
 ## Comment marche la priorisation
 
