@@ -15,6 +15,8 @@ export function createMap(el, { zoom = 14 } = {}) {
     zoomControl: false,
   });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  // Retire « Leaflet » et le drapeau ; la mention OpenStreetMap reste (obligatoire, en petit).
+  map.attributionControl.setPrefix(false);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap',
