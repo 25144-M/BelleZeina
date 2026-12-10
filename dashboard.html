@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b7a4b" />
+  <title>Belle Zeina — Tableau de bord municipal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>" />
+</head>
+<body class="dash">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">BZ</span>
+      <div>
+        <strong>Belle Zeina · Municipalité</strong>
+        <small>Commune de Tevragh Zeina — signalements priorisés par l’IA</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="live"><i></i> En direct</span>
+      <a href="index.html" class="btn ghost">Vue citoyen ↗</a>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="banner" hidden>Mode démo : données locales partagées entre onglets. Ouvrez la vue citoyen dans un autre onglet pour voir le temps réel.</div>
+
+  <section class="kpis">
+    <div class="kpi"><span>À traiter</span><b id="k-open">0</b></div>
+    <div class="kpi danger"><span>Priorité haute</span><b id="k-high">0</b></div>
+    <div class="kpi"><span>En cours</span><b id="k-progress">0</b></div>
+    <div class="kpi ok"><span>Résolus</span><b id="k-resolved">0</b></div>
+    <div class="kpi"><span>Citoyens mobilisés</span><b id="k-people">0</b></div>
+  </section>
+
+  <main class="dash-main">
+    <section class="list-pane">
+      <div class="filters">
+        <div class="seg" id="f-status">
+          <button data-v="open" class="on">À traiter</button>
+          <button data-v="nouveau">Nouveaux</button>
+          <button data-v="en_cours">En cours</button>
+          <button data-v="resolu">Résolus</button>
+          <button data-v="all">Tous</button>
+        </div>
+        <select id="f-cat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
+      </div>
+      <p class="muted small sort-note">Trié par <b>priorité</b> = gravité × (1 + ln(personnes concernées)).</p>
+      <ol id="queue" class="queue"></ol>
+    </section>
+    <section class="map-pane"><div id="map"></div></section>
+  </main>
+
+  <script type="module" src="/src/dashboard.js"></script>
+</body>
+</html>

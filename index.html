@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b7a4b" />
+  <title>Belle Zeina — Signaler un problème</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>" />
+</head>
+<body class="citizen">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">BZ</span>
+      <div>
+        <strong>Belle Zeina</strong>
+        <small>Tevragh Zeina · signalements citoyens</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-mine" class="btn ghost">Mes signalements <span id="mine-count" class="pill">0</span></button>
+      <a href="dashboard.html" class="btn ghost hide-sm">Municipalité ↗</a>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="banner" hidden>Mode démo : données locales, analyse IA simulée. <button id="btn-reset" class="link">Réinitialiser</button></div>
+
+  <main class="map-wrap">
+    <div id="map"></div>
+
+    <div class="map-legend">
+      <div class="stat"><b id="s-new">0</b><span>Nouveaux</span></div>
+      <div class="stat"><b id="s-progress">0</b><span>En cours</span></div>
+      <div class="stat ok"><b id="s-resolved">0</b><span>Résolus</span></div>
+      <label class="toggle"><input type="checkbox" id="show-resolved" checked /> Afficher résolus</label>
+    </div>
+
+    <div id="hint" class="hint">👆 Touchez la carte à l'endroit du problème</div>
+  </main>
+
+  <!-- Panneau de signalement -->
+  <section id="sheet" class="sheet" hidden aria-live="polite">
+    <button class="sheet-close" id="sheet-close" aria-label="Fermer">×</button>
+    <div id="sheet-body"></div>
+  </section>
+
+  <!-- Mes signalements -->
+  <section id="mine-panel" class="sheet" hidden>
+    <button class="sheet-close" id="mine-close" aria-label="Fermer">×</button>
+    <h2>Mes signalements</h2>
+    <p class="muted">Signalements que vous avez créés ou soutenus avec « Moi aussi ». Mis à jour en direct.</p>
+    <div id="mine-list"></div>
+  </section>
+
+  <input type="file" id="photo-input" accept="image/*" capture="environment" hidden />
+
+  <script type="module" src="/src/citizen.js"></script>
+</body>
+</html>
